@@ -3,13 +3,17 @@ import { Redirect, Stack } from "expo-router";
 import React from "react";
 
 export default function ProtectedLayout() {
-  const { session, isLoading } = useAuthStore();
+  const { session, isLoading, initialize } = useAuthStore();
 
-  if (isLoading) {
-    return null; // Or a loading spinner
-  }
+  // if (isLoading) {
+  //   return null; // Or a loading spinner
+  // }
+  React.useEffect(() => {
+    initialize();
+  }, []);
 
   if (!session) {
+    console.log("No session found, redirecting to login...");
     return <Redirect href="/auth/login" />;
   }
 

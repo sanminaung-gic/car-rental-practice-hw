@@ -33,8 +33,9 @@ export default function LoginScreen() {
     // 2. THE FIX: Sync the session to the store manually before moving!
     // This prevents the "Race Condition" where the app redirects before the
     // background listener has updated the Brain.
+
     if (session) {
-      router.replace("/(protected)");
+      router.replace("/(protected)/(tabs)");
     }
   };
 
